@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-deep: #b91c3c;
+      --rose-soft: #e11d48;
+      --rose-pale: #fce7f3;
+      --cream: #fff5f7;
+      --gold: #d4a853;
+      --gold-light: #f5e6c8;
+      --shadow-soft: 0 4px 20px rgba(185, 28, 60, 0.15);
+      --shadow-glow: 0 0 40px rgba(225, 29, 72, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 40%, #fbcfe8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #831843;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+    }
+    .heart-float:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .heart-float:nth-child(2) { left: 80%; top: 15%; animation-delay: 1s; }
+    .heart-float:nth-child(3) { left: 25%; top: 70%; animation-delay: 2s; }
+    .heart-float:nth-child(4) { left: 70%; top: 60%; animation-delay: 3s; }
+    .heart-float:nth-child(5) { left: 50%; top: 40%; animation-delay: 4s; }
+    .heart-float:nth-child(6) { left: 15%; top: 50%; animation-delay: 5s; }
+    .heart-float:nth-child(7) { left: 85%; top: 35%; animation-delay: 6s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ========== SCREEN 1: Ask ========== */
+    .screen-ask {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 520px;
+    }
+    .screen-ask h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      color: var(--rose-deep);
+      text-shadow: 2px 2px 0 var(--gold-light);
+      line-height: 1.2;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .screen-ask .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: #9d174d;
+      font-style: italic;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+    .buttons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 140px;
+      min-width: 320px;
+      animation: fadeIn 1s ease-out 0.5s both;
+    }
+    .btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-yes {
+      background: linear-gradient(145deg, var(--rose-soft), var(--rose-deep));
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(225, 29, 72, 0.4);
+    }
+    .btn-no {
+      background: linear-gradient(145deg, #fef3c7, var(--gold));
+      color: #78350f;
+      position: fixed;
+      transition: none;
+      z-index: 10;
+    }
+    .btn-no:hover {
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== SCREEN 2: Thank you ========== */
+    .screen-thankyou {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+    .screen-thankyou.show {
+      display: flex;
+    }
+    .screen-thankyou h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 7vw, 3.8rem);
+      color: var(--rose-deep);
+      text-shadow: 2px 2px 0 var(--gold-light);
+      line-height: 1.3;
+      animation: heartPulse 1.5s ease-in-out infinite;
+    }
+    .screen-thankyou .hearts-row {
+      font-size: 2rem;
+      letter-spacing: 0.5rem;
+      opacity: 0.9;
+    }
+    .screen-thankyou .couple-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--rose-soft);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 0.5rem;
+    }
+    .btn-choose {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      color: #78350f;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-choose:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 24px rgba(212, 168, 83, 0.4);
+    }
+
+    /* ========== SCREEN 3: Gifts ========== */
+    .screen-gifts {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+    .screen-gifts.show {
+      display: flex;
+    }
+    .screen-gifts h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--rose-deep);
+    }
+    .gift-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+    }
+    .gift-card {
+      width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gift-card:hover {
+      transform: translateY(-8px);
+    }
+    .gift-card:active {
+      transform: scale(0.98);
+    }
+    .gift-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Gift icon hidden *behind* the box (not visible until modal) */
+    .gift-box .icon {
+      position: absolute;
+      font-size: 3rem;
+      z-index: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+    /* Closed box front – sits on top so gift is hidden behind it */
+    .gift-box .box-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, var(--rose-soft), var(--rose-deep));
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(185, 28, 60, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .gift-box .box-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--rose-deep);
+      border-radius: 12px 12px 0 0;
+    }
+    .gift-box .ribbon-v {
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: var(--gold);
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.9;
+      z-index: 2;
+    }
+    .gift-box .ribbon-h {
+      position: absolute;
+      height: 20px;
+      width: 100%;
+      background: var(--gold);
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.9;
+      z-index: 2;
+    }
+    .gift-box .bow {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      z-index: 3;
+    }
+    /* ========== Modal: Reveal chosen gift ========== */
+    .modal-reveal .modal-content.reveal-content {
+      text-align: center;
+      padding: 2.5rem;
+    }
+    .reveal-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: #9d174d;
+      margin-bottom: 0.5rem;
+    }
+    .reveal-gift {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--rose-deep);
+      margin-bottom: 0.75rem;
+    }
+    .reveal-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    }
+    .modal-btn-next {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.75rem 1.75rem;
+      background: linear-gradient(145deg, var(--rose-soft), var(--rose-deep));
+      color: white;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s;
+    }
+    .modal-btn-next:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== Screen: You get all 3 (flashy) ========== */
+    .screen-all-three {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #1a0a0e 0%, #3d1a24 30%, #6b2d3e 60%, #b91c3c 100%);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .screen-all-three.show {
+      display: flex;
+    }
+    .confetti-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-wrap span {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.7;
+      animation: confettiFloat 5s ease-in-out infinite;
+    }
+    .confetti-wrap span:nth-child(1) { left: 8%; top: 15%; animation-delay: 0s; }
+    .confetti-wrap span:nth-child(2) { left: 25%; top: 70%; animation-delay: 1s; }
+    .confetti-wrap span:nth-child(3) { left: 50%; top: 25%; animation-delay: 2s; }
+    .confetti-wrap span:nth-child(4) { left: 75%; top: 55%; animation-delay: 0.5s; }
+    .confetti-wrap span:nth-child(5) { left: 90%; top: 20%; animation-delay: 2.5s; }
+    .confetti-wrap span:nth-child(6) { left: 15%; top: 50%; animation-delay: 1.5s; }
+    @keyframes confettiFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.6; }
+      33% { transform: translate(12px, -20px) rotate(12deg) scale(1.1); opacity: 0.9; }
+      66% { transform: translate(-8px, -35px) rotate(-8deg) scale(0.95); opacity: 0.7; }
+    }
+    .all-three-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 420px;
+      animation: scaleIn 0.6s ease-out, glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.15)); }
+      50% { filter: drop-shadow(0 0 35px rgba(255,255,255,0.25)); }
+    }
+    .all-three-kidding {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 20px rgba(245, 230, 200, 0.5);
+    }
+    .all-three-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      color: #fff;
+      text-shadow: 0 0 30px rgba(225, 29, 72, 0.6), 0 2px 10px rgba(0,0,0,0.3);
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+    .all-three-face {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 25px rgba(212, 168, 83, 0.5), 0 4px 20px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-light);
+    }
+    .all-three-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .all-three-face .placeholder-face {
+      font-size: 2.5rem;
+    }
+    .all-three-bubble {
+      background: rgba(255,255,255,0.95);
+      color: #831843;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 1rem 1.25rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      border: 2px solid var(--rose-soft);
+    }
+    .all-three-gifts {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      text-align: left;
+      display: inline-block;
+    }
+    .all-three-gifts li {
+      font-size: 1rem;
+      color: var(--gold-light);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .all-three-gifts .gift-emoji {
+      font-size: 1.25rem;
+    }
+    .btn-all-done {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      color: #78350f;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
+    }
+    .btn-all-done:hover {
+      transform: scale(1.06);
+    }
+
+    /* ========== Modal overlay (shared) ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-content {
+      background: linear-gradient(145deg, #fff 0%, var(--cream) 100%);
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 380px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2), var(--shadow-glow);
+      position: relative;
+      animation: scaleIn 0.4s ease-out;
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-content .thought-bubble {
+      background: white;
+      border: 3px solid var(--rose-soft);
+      border-radius: 24px;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+      color: #831843;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+    .thought-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 12px solid transparent;
+      border-top-color: var(--rose-soft);
+    }
+    .modal-face {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 4px solid var(--rose-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .modal-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-face .placeholder-face {
+      font-size: 3rem;
+      color: var(--rose-deep);
+    }
+    .modal-gift-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: #9d174d;
+      font-style: italic;
+    }
+    .modal-close {
+      margin-top: 1rem;
+      padding: 0.6rem 1.5rem;
+      background: var(--rose-soft);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .modal-close:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true">
+    <span class="heart-float">💕</span>
+    <span class="heart-float">💗</span>
+    <span class="heart-float">💖</span>
+    <span class="heart-float">💕</span>
+    <span class="heart-float">💗</span>
+    <span class="heart-float">💖</span>
+    <span class="heart-float">💕</span>
+  </div>
+
+  <main class="container">
+    <!-- Screen 1: Will you be my Valentine? -->
+    <section class="screen-ask" id="screenAsk">
+      <h1>Will you be my Valentine?</h1>
+      <p class="sub">Say yes and make my day 💕</p>
+      <div class="buttons-wrap">
+        <button type="button" class="btn btn-yes" id="btnYes">Yes!</button>
+        <button type="button" class="btn btn-no" id="btnNo">No</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Thank you -->
+    <section class="screen-thankyou" id="screenThankyou">
+      <img src="assets/couple.png" alt="Us" class="couple-photo" />
+      <div class="hearts-row">💕 💗 💖 💕 💗</div>
+      <h2>THANK YOU MY LOVE</h2>
+      <p class="sub">I’m so lucky to have you 💕</p>
+      <button type="button" class="btn-choose" id="btnChoose">Choose wisely!</button>
+    </section>
+
+    <!-- Screen 3: Gifts -->
+    <section class="screen-gifts" id="screenGifts">
+      <h2>Pick one gift</h2>
+      <p class="sub">(Only one… or is it?)</p>
+      <div class="gift-boxes">
+        <div class="gift-card" data-gift="20 dollars" data-icon="💰" data-id="1">
+          <div class="gift-box">
+            <span class="icon">💰</span>
+            <div class="box-front"></div>
+            <span class="ribbon-v"></span>
+            <span class="ribbon-h"></span>
+            <span class="bow">🎀</span>
+          </div>
+        </div>
+        <div class="gift-card" data-gift="Target date sponsored by me" data-icon="🛒" data-id="2">
+          <div class="gift-box">
+            <span class="icon">🛒</span>
+            <div class="box-front"></div>
+            <span class="ribbon-v"></span>
+            <span class="ribbon-h"></span>
+            <span class="bow">🎀</span>
+          </div>
+        </div>
+        <div class="gift-card" data-gift="Pop-up Princess" data-icon="👸" data-id="3">
+          <div class="gift-box">
+            <span class="icon">👸</span>
+            <div class="box-front"></div>
+            <span class="ribbon-v"></span>
+            <span class="ribbon-h"></span>
+            <span class="bow">🎀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Just kidding – you get all 3 (flashy) -->
+    <section class="screen-all-three" id="screenAllThree">
+      <div class="confetti-wrap" aria-hidden="true">
+        <span>💕</span><span>💗</span><span>💖</span><span>💕</span><span>💗</span><span>💖</span>
+      </div>
+      <div class="all-three-content">
+        <p class="all-three-kidding">Just kidding!</p>
+        <h2 class="all-three-title">You get all 3 if you want 💕</h2>
+        <div class="all-three-face">
+          <img src="assets/me.png" alt="Me" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="placeholder-face" style="display:none;">😊</span>
+        </div>
+        <p class="all-three-bubble">dw girl you get all of them</p>
+        <ul class="all-three-gifts">
+          <li><span class="gift-emoji">💰</span> $20</li>
+          <li><span class="gift-emoji">🛒</span> Target date sponsored by me</li>
+          <li><span class="gift-emoji">👸</span> Pop-up Princess</li>
+        </ul>
+        <button type="button" class="btn-all-done" id="btnAllDone">Aww, love you!</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Reveal chosen gift -->
+  <div class="modal-overlay modal-reveal" id="modalReveal">
+    <div class="modal-content reveal-content">
+      <p class="reveal-label">You got...</p>
+      <p class="reveal-gift" id="revealGiftText">$20!</p>
+      <span class="reveal-icon" id="revealIcon">💰</span>
+      <button type="button" class="modal-btn-next" id="btnRevealNext">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const screenAsk = document.getElementById('screenAsk');
+      const screenThankyou = document.getElementById('screenThankyou');
+      const screenGifts = document.getElementById('screenGifts');
+      const screenAllThree = document.getElementById('screenAllThree');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const btnChoose = document.getElementById('btnChoose');
+      const modalReveal = document.getElementById('modalReveal');
+      const revealGiftText = document.getElementById('revealGiftText');
+      const revealIcon = document.getElementById('revealIcon');
+      const btnRevealNext = document.getElementById('btnRevealNext');
+      const buttonsWrap = document.querySelector('.buttons-wrap');
+
+      // ---- Runaway "No" button (fixed position, viewport coords) ----
+      let noScale = 1;
+      let noX = 0, noY = 0;
+      const runRadius = 90;
+      const runSpeed = 14;
+      const shrinkFactor = 0.93;
+      const minScale = 0.3;
+
+      function placeNoButton() {
+        const yesRect = btnYes.getBoundingClientRect();
+        noX = yesRect.right + 20;
+        noY = yesRect.top + (yesRect.height - btnNo.offsetHeight) / 2;
+        btnNo.style.left = noX + 'px';
+        btnNo.style.top = noY + 'px';
+        btnNo.style.transform = 'scale(' + noScale + ')';
+      }
+
+      window.addEventListener('resize', placeNoButton);
+      placeNoButton();
+
+      document.addEventListener('mousemove', function (e) {
+        const w = btnNo.offsetWidth * noScale;
+        const h = btnNo.offsetHeight * noScale;
+        const nx = noX + w / 2;
+        const ny = noY + h / 2;
+        const dx = e.clientX - nx;
+        const dy = e.clientY - ny;
+        const dist = Math.hypot(dx, dy);
+        if (dist < runRadius && dist > 5) {
+          const angle = Math.atan2(dy, dx);
+          noX += Math.cos(angle) * runSpeed;
+          noY += Math.sin(angle) * runSpeed;
+          noScale = Math.max(minScale, noScale * shrinkFactor);
+          btnNo.style.transform = 'scale(' + noScale + ')';
+          keepNoInBounds();
+          btnNo.style.left = noX + 'px';
+          btnNo.style.top = noY + 'px';
+        }
+      });
+
+      function keepNoInBounds() {
+        const w = btnNo.offsetWidth * noScale;
+        const h = btnNo.offsetHeight * noScale;
+        const pad = 12;
+        noX = Math.max(pad, Math.min(window.innerWidth - w - pad, noX));
+        noY = Math.max(pad, Math.min(window.innerHeight - h - pad, noY));
+      }
+
+      btnNo.addEventListener('click', function (e) {
+        e.preventDefault();
+        const pad = 12;
+        const w = btnNo.offsetWidth * noScale;
+        const h = btnNo.offsetHeight * noScale;
+        noX = pad + Math.random() * (window.innerWidth - w - 2 * pad);
+        noY = pad + Math.random() * (window.innerHeight - h - 2 * pad);
+        noScale = Math.max(minScale, noScale * shrinkFactor);
+        btnNo.style.transform = 'scale(' + noScale + ')';
+        keepNoInBounds();
+        btnNo.style.left = noX + 'px';
+        btnNo.style.top = noY + 'px';
+      });
+
+      // ---- Yes: show thank you ----
+      btnYes.addEventListener('click', function () {
+        screenAsk.style.display = 'none';
+        screenThankyou.classList.add('show');
+      });
+
+      // ---- Choose wisely: show gifts ----
+      btnChoose.addEventListener('click', function () {
+        screenThankyou.classList.remove('show');
+        screenGifts.classList.add('show');
+      });
+
+      // ---- Gift selection: show reveal modal (which gift she got), then "you get all 3" screen ----
+      document.querySelectorAll('.gift-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          const giftName = this.getAttribute('data-gift');
+          const icon = this.getAttribute('data-icon');
+          revealGiftText.textContent = giftName + '!';
+          revealIcon.textContent = icon;
+          modalReveal.classList.add('show');
+        });
+      });
+
+      btnRevealNext.addEventListener('click', function () {
+        modalReveal.classList.remove('show');
+        screenGifts.classList.remove('show');
+        screenAllThree.classList.add('show');
+      });
+
+      modalReveal.addEventListener('click', function (e) {
+        if (e.target === modalReveal) modalReveal.classList.remove('show');
+      });
+    })();
+  </script>
+</body>
+</html>
